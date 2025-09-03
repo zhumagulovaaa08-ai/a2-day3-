@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Mixlass - Interactive Task</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            padding: 2rem;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            color: #f97316;
+            margin-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .task-section {
+            background-color: #fff7ed;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #f97316;
+        }
+
+        .task-section-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #f97316;
+        }
+
+        .task-a-list li {
+            margin-bottom: 0.75rem;
+            font-size: 1.125rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-a-list li .inputs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .task-a-list li input {
+            background-color: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            text-align: center;
+            width: 150px;
+        }
+
+        .task-b-box {
+            border: 2px solid #f97316;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .task-b-box span {
+            background-color: #f97316;
+            color: #fff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 500;
+        }
+
+        .task-b-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.125rem;
+        }
+
+        .task-b-list li select {
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            width: 200px;
+        }
+
+        .task-c-list li {
+            margin-bottom: 1rem;
+        }
+
+        .task-c-list li p {
+            margin-bottom: 0.5rem;
+            font-size: 1.125rem;
+        }
+
+        .task-c-list li .options {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .task-c-list li .options label {
+            background-color: #fef3c7;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .task-c-list li .options input[type="radio"]:checked+label {
+            background-color: #f97316;
+            color: #fff;
+            border-color: #f97316;
+        }
+
+        .task-c-list li .options input[type="radio"] {
+            display: none;
+        }
+
+        .feedback {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .correct {
+            color: #10b981;
+        }
+
+        .incorrect {
+            color: #ef4444;
+        }
+
+        .skipped {
+            color: #f59e0b;
+        }
+
+        .explanation {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .button {
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #check-btn {
+            background-color: #f97316;
+            color: #fff;
+            border: 2px solid #f97316;
+        }
+
+        #check-btn:hover {
+            background-color: #e2610d;
+        }
+
+        #reset-btn {
+            background-color: transparent;
+            color: #f97316;
+            border: 2px solid #f97316;
+        }
+
+        #reset-btn:hover {
+            background-color: #fef2f2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>English with Mixlass</h1>
+            <p class="text-lg uppercase">Learn.Share.Connect</p>
+        </div>
+
+        <!-- Task 1 -->
+        <div class="task-section">
+            <h2 class="task-section-title">jobs and studies</h2>
+            <!-- Task 1A -->
+            <p class="font-bold text-lg mb-2">1 A Complete the phrases with the words in the box. There are two correct answers for each phrase.</p>
+            <div class="task-b-box">
+                <span>art</span>
+                <span>basketball</span>
+                <span>bus</span>
+                <span>business</span>
+                <span>farm</span>
+                <span>hotel</span>
+                <span>office</span>
+                <span>tennis</span>
+                <span>train</span>
+                <span>university</span>
+            </div>
+            <ul class="space-y-4 text-gray-700 font-medium" id="task1a-list">
+                <li>
+                    <div class="inputs">
+                        <select data-answer="basketball">
+                            <option value="">...</option>
+                            <option value="art">art</option>
+                            <option value="basketball">basketball</option>
+                            <option value="bus">bus</option>
+                            <option value="business">business</option>
+                            <option value="farm">farm</option>
+                            <option value="hotel">hotel</option>
+                            <option value="office">office</option>
+                            <option value="tennis">tennis</option>
+                            <option value="train">train</option>
+                            <option value="university">university</option>
+                        </select>
+                        <select data-answer="tennis">
+                            <option value="">...</option>
+                            <option value="art">art</option>
+                            <option value="basketball">basketball</option>
+                            <option value="bus">bus</option>
+                            <option value="business">business</option>
+                            <option value="farm">farm</option>
+                            <option value="hotel">hotel</option>
+                            <option value="office">office</option>
+                            <option value="tennis">tennis</option>
+                            <option value="train">train</option>
+                            <option value="university">university</option>
+                        </select>
+                    </div>
+                    <span class="ml-2">player 🎾🏀</span>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <div class="inputs">
+                        <select data-answer="farm">
+                            <option value="">...</option>
+                            <option value="art">art</option>
+                            <option value="basketball">basketball</option>
+                            <option value="bus">bus</option>
+                            <option value="business">business</option>
+                            <option value="farm">farm</option>
+                            <option value="hotel">hotel</option>
+                            <option value="office">office</option>
+                            <option value="tennis">tennis</option>
+                            <option value="train">train</option>
+                            <option value="university">university</option>
+                        </select>
+                        <select data-answer="office">
+                            <option value="">...</option>
+                            <option value="art">art</option>
+                            <option value="basketball">basketball</option>
+                            <option value="bus">bus</option>
+                            <option value="business">business</option>
+                            <option value="farm">farm</option>
+                            <option value="hotel">hotel</option>
+                            <option value="office">office</option>
+                            <option value="tennis">tennis</option>
+                            <option value="train">train</option>
+                            <option value="university">university</option>
+                        </select>
+                    </div>
+                    <span class="ml-2">worker 🚜💼</span>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <div class="inputs">
+                        <select data-answer="bus">
+                            <option value="">...</option>
+                            <option value="art">art</option>
+                            <option value="basketball">basketball</option>
+                            <option value="bus">bus</option>
+                            <option value="business">business</option>
+                            <option value="farm">farm</option>
+                            <option value="hotel">hotel</option>
+                            <option value="office">office</option>
+                            <option value="tennis">tennis</option>
+                            <option value="train">train</option>
+                            <option value="university">university</option>
+                        </select>
+                        <select data-answer="train">
+                            <option value="">...</option>
+                            <option value="art">art</option>
+                            <option value="basketball">basketball</option>
+                            <option value="bus">bus</option>
+                            <option value="business">business</option>
+                            <option value="farm">farm</option>
+                            <option value="hotel">hotel</option>
+                            <option value="office">office</option>
+                            <option value="tennis">tennis</option>
+                            <option value="train">train</option>
+                            <option value="university">university</option>
+                        </select>
+                    </div>
+                    <span class="ml-2">driver 🚌🚆</span>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <div class="inputs">
+                        <select data-answer="university">
+                            <option value="">...</option>
+                            <option value="art">art</option>
+                            <option value="basketball">basketball</option>
+                            <option value="bus">bus</option>
+                            <option value="business">business</option>
+                            <option value="farm">farm</option>
+                            <option value="hotel">hotel</option>
+                            <option value="office">office</option>
+                            <option value="tennis">tennis</option>
+                            <option value="train">train</option>
+                            <option value="university">university</option>
+                        </select>
+                        <select data-answer="art">
+                            <option value="">...</option>
+                            <option value="art">art</option>
+                            <option value="basketball">basketball</option>
+                            <option value="bus">bus</option>
+                            <option value="business">business</option>
+                            <option value="farm">farm</option>
+                            <option value="hotel">hotel</option>
+                            <option value="office">office</option>
+                            <option value="tennis">tennis</option>
+                            <option value="train">train</option>
+                            <option value="university">university</option>
+                        </select>
+                    </div>
+                    <span class="ml-2">student 🎓🎨</span>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <div class="inputs">
+                        <select data-answer="business">
+                            <option value="">...</option>
+                            <option value="art">art</option>
+                            <option value="basketball">basketball</option>
+                            <option value="bus">bus</option>
+                            <option value="business">business</option>
+                            <option value="farm">farm</option>
+                            <option value="hotel">hotel</option>
+                            <option value="office">office</option>
+                            <option value="tennis">tennis</option>
+                            <option value="train">train</option>
+                            <option value="university">university</option>
+                        </select>
+                        <select data-answer="hotel">
+                            <option value="">...</option>
+                            <option value="art">art</option>
+                            <option value="basketball">basketball</option>
+                            <option value="bus">bus</option>
+                            <option value="business">business</option>
+                            <option value="farm">farm</option>
+                            <option value="hotel">hotel</option>
+                            <option value="office">office</option>
+                            <option value="tennis">tennis</option>
+                            <option value="train">train</option>
+                            <option value="university">university</option>
+                        </select>
+                    </div>
+                    <span class="ml-2">manager 🏨📊</span>
+                    <div class="feedback hidden"></div>
+                </li>
+            </ul>
+
+            <!-- Task 1B -->
+            <p class="font-bold text-lg mt-8 mb-4">1 B Choose the correct word to complete the sentences.</p>
+            <ul class="task-c-list" id="task1b-list">
+                <li>
+                    <p>1 I'm a taxi
+                        <select data-answer="driver">
+                            <option value="">...</option>
+                            <option value="worker">a worker</option>
+                            <option value="driver">b driver</option>
+                            <option value="player">c player</option>
+                        </select>
+                        and I work at night.
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <p>2 Are you a university
+                        <select data-answer="student">
+                            <option value="">...</option>
+                            <option value="driver">a driver</option>
+                            <option value="player">b player</option>
+                            <option value="student">c student</option>
+                        </select>
+                        ?
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <p>3 I'd like to be a business
+                        <select data-answer="manager">
+                            <option value="">...</option>
+                            <option value="manager">a manager</option>
+                            <option value="player">b player</option>
+                            <option value="driver">c driver</option>
+                        </select>
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <p>4 I'm an office
+                        <select data-answer="worker">
+                            <option value="">...</option>
+                            <option value="driver">a driver</option>
+                            <option value="student">b student</option>
+                            <option value="worker">c worker</option>
+                        </select>
+                        and I work from 9 to 5.
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <p>5 Would you like to be a train
+                        <select data-answer="driver">
+                            <option value="">...</option>
+                            <option value="driver">a driver</option>
+                            <option value="player">b player</option>
+                            <option value="student">c student</option>
+                        </select>
+                        ?
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <p>6 My favourite tennis
+                        <select data-answer="player">
+                            <option value="">...</option>
+                            <option value="worker">a worker</option>
+                            <option value="player">b player</option>
+                            <option value="driver">c driver</option>
+                        </select>
+                        is Ashleigh Barty.
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Task 2 -->
+        <div class="task-section mt-8">
+            <h2 class="task-section-title">2 B Match the jobs from the box with the sentences (1-6).</h2>
+            <div class="task-b-box">
+                <span>digital designer</span>
+                <span>doctor</span>
+                <span>pilot</span>
+                <span>politician</span>
+                <span>scientist</span>
+                <span>singer</span>
+            </div>
+            <ul class="task-c-list" id="task2b-list">
+                <li>
+                    <p>1 I help people who are ill.
+                        <select data-answer="doctor">
+                            <option value="">...</option>
+                            <option value="digital designer">digital designer</option>
+                            <option value="doctor">doctor</option>
+                            <option value="pilot">pilot</option>
+                            <option value="politician">politician</option>
+                            <option value="scientist">scientist</option>
+                            <option value="singer">singer</option>
+                        </select>
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <p>2 I make music.
+                        <select data-answer="singer">
+                            <option value="">...</option>
+                            <option value="digital designer">digital designer</option>
+                            <option value="doctor">doctor</option>
+                            <option value="pilot">pilot</option>
+                            <option value="politician">politician</option>
+                            <option value="scientist">scientist</option>
+                            <option value="singer">singer</option>
+                        </select>
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <p>3 I work in the government.
+                        <select data-answer="politician">
+                            <option value="">...</option>
+                            <option value="digital designer">digital designer</option>
+                            <option value="doctor">doctor</option>
+                            <option value="pilot">pilot</option>
+                            <option value="politician">politician</option>
+                            <option value="scientist">scientist</option>
+                            <option value="singer">singer</option>
+                        </select>
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <p>4 I study new medicines.
+                        <select data-answer="scientist">
+                            <option value="">...</option>
+                            <option value="digital designer">digital designer</option>
+                            <option value="doctor">doctor</option>
+                            <option value="pilot">pilot</option>
+                            <option value="politician">politician</option>
+                            <option value="scientist">scientist</option>
+                            <option value="singer">singer</option>
+                        </select>
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <p>5 I make websites for different companies.
+                        <select data-answer="digital designer">
+                            <option value="">...</option>
+                            <option value="digital designer">digital designer</option>
+                            <option value="doctor">doctor</option>
+                            <option value="pilot">pilot</option>
+                            <option value="politician">politician</option>
+                            <option value="scientist">scientist</option>
+                            <option value="singer">singer</option>
+                        </select>
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+                <li>
+                    <p>6 I fly planes.
+                        <select data-answer="pilot">
+                            <option value="">...</option>
+                            <option value="digital designer">digital designer</option>
+                            <option value="doctor">doctor</option>
+                            <option value="pilot">pilot</option>
+                            <option value="politician">politician</option>
+                            <option value="scientist">scientist</option>
+                            <option value="singer">singer</option>
+                        </select>
+                    </p>
+                    <div class="feedback hidden"></div>
+                </li>
+            </ul>
+        </div>
+
+
+        <div class="buttons">
+            <button id="check-btn" class="button">Проверить</button>
+            <button id="reset-btn" class="button">Сбросить</button>
+        </div>
+    </div>
+
+    <script>
+        const normalize = (text) => {
+            if (typeof text !== 'string') return '';
+            return text.toLowerCase().trim().replace(/[\s.,?!'’"]+/g, '');
+        };
+
+        const checkAnswers = (listId) => {
+            const list = document.getElementById(listId);
+            const items = list.querySelectorAll('li');
+
+            items.forEach(item => {
+                const feedbackDiv = item.querySelector('.feedback');
+                feedbackDiv.classList.remove('hidden');
+                feedbackDiv.classList.remove('correct', 'incorrect', 'skipped');
+                feedbackDiv.textContent = '';
+
+                // Логика проверки для задания 1A (с выпадающими списками)
+                if (listId === 'task1a-list') {
+                    const selects = item.querySelectorAll('select');
+                    const userAnswers = [normalize(selects[0].value), normalize(selects[1].value)];
+                    
+                    const correctWords = [normalize(selects[0].dataset.answer), normalize(selects[1].dataset.answer)];
+                    const correctAnswersString = `${selects[0].dataset.answer} / ${selects[1].dataset.answer}`;
+
+                    // Проверяем, выбраны ли оба варианта
+                    const allInputsFilled = userAnswers.every(ans => ans !== '');
+
+                    if (!allInputsFilled) {
+                        feedbackDiv.classList.add('skipped');
+                        feedbackDiv.textContent = `❌ Пропущено. Правильные ответы: ${correctAnswersString}`;
+                    } else {
+                        // Проверяем, что оба правильных слова присутствуют в ответах пользователя, порядок не важен
+                        const isCorrect = userAnswers.length === 2 && 
+                                          (userAnswers.includes(correctWords[0]) && 
+                                           userAnswers.includes(correctWords[1]));
+                        
+                        if (isCorrect) {
+                            feedbackDiv.classList.add('correct');
+                            feedbackDiv.textContent = '✅ Правильно!';
+                        } else {
+                            feedbackDiv.classList.add('incorrect');
+                            feedbackDiv.textContent = `❌ Неверно. Правильные ответы: ${correctAnswersString}`;
+                        }
+                    }
+                } else { // Логика для заданий 1B и 2B (одиночный выбор)
+                    const input = item.querySelector('input, select');
+                    const userAnswer = normalize(input.value || input.innerText);
+                    const correctAnswer = normalize(input.dataset.answer);
+
+                    if (userAnswer === correctAnswer) {
+                        feedbackDiv.classList.add('correct');
+                        feedbackDiv.textContent = '✅ Правильно!';
+                    } else if (userAnswer === '') {
+                        feedbackDiv.classList.add('skipped');
+                        feedbackDiv.textContent = `❌ Пропущено. Правильный ответ: ${input.dataset.answer}`;
+                    } else {
+                        feedbackDiv.classList.add('incorrect');
+                        feedbackDiv.textContent = `❌ Неверно. Правильный ответ: ${input.dataset.answer}`;
+                    }
+                }
+            });
+        };
+
+        const resetTasks = () => {
+            document.querySelectorAll('input[type="text"]').forEach(input => input.value = '');
+            document.querySelectorAll('select').forEach(select => select.value = '');
+            document.querySelectorAll('.feedback').forEach(div => {
+                div.classList.add('hidden');
+                div.textContent = '';
+            });
+        };
+
+        document.getElementById('check-btn').addEventListener('click', () => {
+            checkAnswers('task1a-list');
+            checkAnswers('task1b-list');
+            checkAnswers('task2b-list');
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', resetTasks);
+    </script>
+</body>
+
+</html>
